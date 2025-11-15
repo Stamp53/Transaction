@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Razorpay Payments - Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+<main class="container">
+    <h1>Razorpay Payments Demo</h1>
+
+    <section class="card">
+        <h2>💳 Razorpay Payment Gateway</h2>
+        <form id="paymentForm">
+            <div class="row">
+                <input id="customerName" name="customerName" placeholder="Full Name" required />
+                <input id="customerEmail" type="email" name="customerEmail" placeholder="Email" required />
+            </div>
+            <div class="row">
+                <input id="amount" name="amount" type="number" step="0.01" min="1" placeholder="Amount (min 1)" required />
+                <input id="currency" name="currency" placeholder="Currency (INR)" value="INR" required />
+            </div>
+            <div class="row">
+                <input id="description" name="description" placeholder="Description (optional)" />
+            </div>
+            <button type="submit">Pay with Razorpay</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Save Transaction (Manual)</h2>
+        <form id="saveForm">
+            <div class="row">
+                <input name="razorpayPaymentId" placeholder="razorpayPaymentId" required />
+                <input name="razorpayOrderId" placeholder="razorpayOrderId" required />
+            </div>
+            <div class="row">
+                <input name="amount" type="number" step="0.01" min="1" placeholder="Amount (min 1)" required />
+                <input name="currency" placeholder="currency (e.g. INR)" required />
+            </div>
+            <div class="row">
+                <input name="status" placeholder="status" required />
+                <input name="customerEmail" type="email" placeholder="customerEmail" required />
+            </div>
+            <div class="row">
+                <input name="customerName" placeholder="customerName" required />
+                <input name="description" placeholder="description" />
+            </div>
+            <button type="submit">Save Transaction</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Verify Payment</h2>
+        <form id="verifyForm">
+            <div class="row">
+                <input name="orderId" placeholder="orderId" required />
+                <input name="paymentId" placeholder="paymentId" required />
+            </div>
+            <div class="row">
+                <input name="signature" placeholder="signature" required />
+            </div>
+            <button type="submit">Verify & Save</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Get Transaction</h2>
+        <form id="getForm" class="row">
+            <input id="lookupPaymentId" placeholder="paymentId" />
+            <button type="submit">Get</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Result</h2>
+        <pre id="result" class="result">No action yet</pre>
+    </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
